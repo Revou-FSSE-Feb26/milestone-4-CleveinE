@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720">
+  <defs>
+    <style>
+      .title { font: bold 24px Arial, sans-serif; fill: #1e293b; }
+      .table-title { font: bold 16px Arial, sans-serif; fill: #0f172a; }
+      .col { font: 14px Consolas, monospace; fill: #334155; }
+      .pk { fill: #fef3c7; }
+      .fk { fill: #dbeafe; }
+      .line { stroke: #64748b; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 2; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="720" fill="#f8fafc"/>
+  <text x="40" y="40" class="title">FinTrack Entity-Relationship Diagram</text>
+
+  <!-- users -->
+  <rect x="40" y="80" width="300" height="220" class="box"/>
+  <rect x="40" y="80" width="300" height="36" fill="#e2e8f0"/>
+  <text x="55" y="104" class="table-title">users</text>
+  <rect x="55" y="130" width="270" height="24" class="pk"/>
+  <text x="65" y="147" class="col">PK  id (BIGSERIAL)</text>
+  <text x="65" y="172" class="col">name (VARCHAR)</text>
+  <text x="65" y="197" class="col">email (VARCHAR, UNIQUE)</text>
+  <text x="65" y="222" class="col">password (VARCHAR)</text>
+  <text x="65" y="247" class="col">role (VARCHAR)</text>
+  <text x="65" y="272" class="col">created_at (TIMESTAMP)</text>
+
+  <!-- accounts -->
+  <rect x="400" y="80" width="320" height="245" class="box"/>
+  <rect x="400" y="80" width="320" height="36" fill="#e2e8f0"/>
+  <text x="415" y="104" class="table-title">accounts</text>
+  <rect x="415" y="130" width="290" height="24" class="pk"/>
+  <text x="425" y="147" class="col">PK  id (BIGSERIAL)</text>
+  <rect x="415" y="155" width="290" height="24" class="fk"/>
+  <text x="425" y="172" class="col">FK  user_id -&gt; users.id</text>
+  <text x="425" y="197" class="col">name (VARCHAR)</text>
+  <text x="425" y="222" class="col">type (ENUM: cash, bank, e-wallet)</text>
+  <text x="425" y="247" class="col">balance (NUMERIC(12,2))</text>
+  <text x="425" y="272" class="col">created_at (TIMESTAMP)</text>
+
+  <!-- categories -->
+  <rect x="40" y="380" width="300" height="145" class="box"/>
+  <rect x="40" y="380" width="300" height="36" fill="#e2e8f0"/>
+  <text x="55" y="404" class="table-title">categories</text>
+  <rect x="55" y="430" width="270" height="24" class="pk"/>
+  <text x="65" y="447" class="col">PK  id (BIGSERIAL)</text>
+  <text x="65" y="472" class="col">name (VARCHAR)</text>
+  <text x="65" y="497" class="col">type (ENUM: income, expense)</text>
+
+  <!-- transactions -->
+  <rect x="400" y="380" width="360" height="295" class="box"/>
+  <rect x="400" y="380" width="360" height="36" fill="#e2e8f0"/>
+  <text x="415" y="404" class="table-title">transactions</text>
+  <rect x="415" y="430" width="330" height="24" class="pk"/>
+  <text x="425" y="447" class="col">PK  id (BIGSERIAL)</text>
+  <rect x="415" y="455" width="330" height="24" class="fk"/>
+  <text x="425" y="472" class="col">FK  account_id � accounts.id</text>
+  <rect x="415" y="480" width="330" height="24" class="fk"/>
+  <text x="425" y="497" class="col">FK  category_id � categories.id</text>
+  <text x="425" y="522" class="col">type (ENUM: income, expense, transfer)</text>
+  <text x="425" y="547" class="col">amount (NUMERIC(12,2))</text>
+  <text x="425" y="572" class="col">description (TEXT)</text>
+  <text x="425" y="597" class="col">transaction_date (DATE)</text>
+  <text x="425" y="622" class="col">created_at (TIMESTAMP)</text>
+
+  <!-- relationships -->
+  <path d="M340 195 L400 195" class="line"/>
+  <text x="345" y="185" class="col">1 : N</text>
+
+  <path d="M560 325 L560 380" class="line"/>
+  <text x="570" y="355" class="col">1 : N</text>
+
+  <path d="M340 447 L400 497" class="line"/>
+  <text x="345" y="470" class="col">1 : N</text>
+
+  <rect x="780" y="120" width="280" height="180" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+  <text x="795" y="145" class="table-title">Legend</text>
+  <rect x="795" y="160" width="20" height="14" class="pk"/>
+  <text x="825" y="172" class="col">Primary key</text>
+  <rect x="795" y="185" width="20" height="14" class="fk"/>
+  <text x="825" y="197" class="col">Foreign key</text>
+  <text x="795" y="225" class="col">users 1�N accounts</text>
+  <text x="795" y="250" class="col">accounts 1�N transactions</text>
+  <text x="795" y="275" class="col">categories 1�N transactions</text>
+</svg>
