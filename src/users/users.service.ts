@@ -1,36 +1,45 @@
-import { Injectable } from '@nestjs/common';
-import { User } from '../common/types/fintrack.types';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
+import { CreateUserDto, UpdateUserDto } from './dto';
 
 @Injectable()
 export class UsersService {
-  private readonly users: User[] = [
-    {
-      id: 1,
-      name: 'Alice Johnson',
-      email: 'alice@fintrack.test',
-      password: '$2b$10$alicehashedpassword000000000000000000',
-      role: 'user',
-      created_at: '2025-01-05T09:00:00.000Z',
-    },
-    {
-      id: 2,
-      name: 'Bob Martinez',
-      email: 'bob@fintrack.test',
-      password: '$2b$10$bobhashedpassword0000000000000000000',
-      role: 'user',
-      created_at: '2025-01-10T10:30:00.000Z',
-    },
-    {
-      id: 3,
-      name: 'Carol Tan',
-      email: 'carol@fintrack.test',
-      password: '$2b$10$carolhashedpassword00000000000000000',
-      role: 'admin',
-      created_at: '2025-01-15T08:15:00.000Z',
-    },
-  ];
+  constructor(private readonly prisma: PrismaService) {}
 
-  findAll(): User[] {
-    return this.users;
+  findAll() {
+    return this.prisma.user.findMany();
+  }
+
+  async findOne(id: number) {
+    const user = await this.prisma.user.findUnique({ where: { id: Number(id) } });
+    if (!user) {
+      throw new NotFoundException(`User with id ${id} not found`);
+    }
+    return user;
+  }
+
+  create(createUserDto: CreateUserDto) {
+    return this.prisma.user.create({
+      data: {
+        name: createUserDto.name,
+        email: createUserDto.email,
+        password: createUserDto.password,
+        role: createUserDto.role ?? 'user',
+      },
+    });
+  }
+
+  async update(id: number, updateUserDto: UpdateUserDto) {
+    const result = await this.prisma.user.update({
+      where: { id: Number(id) },
+      data: updateUserDto,
+    });
+
+    return result;
+  }
+
+  async remove(id: number) {
+    await this.prisma.user.delete({ where: { id: Number(id) } });
+    return { message: `User with id ${id} deleted` };
   }
 }

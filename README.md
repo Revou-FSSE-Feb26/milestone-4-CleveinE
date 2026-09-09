@@ -76,7 +76,41 @@ psql -U postgres -d fintrack -f db/seed.sql
 psql -U postgres -d fintrack -f db/queries.sql
 ```
 
-Update `DATABASE_URL` in `.env` to match your local Postgres credentials when you connect Prisma in Week 21.
+## Week 21: Prisma + PostgreSQL
+
+This project has been connected to Prisma for real relational data access.
+
+1. Make sure PostgreSQL is running locally.
+2. Create a database named `fintrack`.
+3. Update `.env` with your local database URL:
+
+```env
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/fintrack?schema=public"
+PORT=3000
+```
+
+4. Generate Prisma client and sync the schema:
+
+```bash
+npx prisma generate
+npx prisma db push
+```
+
+Optional:
+
+```bash
+npx prisma studio
+```
+
+## Postman Collection
+
+A Postman collection is available at `postman/fintrack-week21.postman_collection.json`.
+
+Import the file into Postman, then set the `baseUrl` variable to:
+
+```text
+http://localhost:3000
+```
 
 ## Technologies
 
